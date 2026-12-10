@@ -1,175 +1,222 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة أحمد التعليمية</title>
 
-    <title>Ahmed Website</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #081525;
+    color: white;
+    line-height: 1.8;
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            text-align: center;
-        }
+header {
+    background: #10243b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00d9ff;
+}
 
-        header {
-            background: #080e19;
-            padding: 25px;
-            font-size: 28px;
-            color: #38bdf8;
-            font-weight: bold;
-        }
+header h1 {
+    color: #00d9ff;
+}
 
-        .content {
-            margin: 70px auto;
-            padding: 20px;
-        }
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+}
 
-        h1 {
-            font-size: 38px;
-        }
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
 
-        p {
-            color: #cbd5e1;
-            font-size: 18px;
-        }
+.hero p {
+    color: #c5d2df;
+    margin-bottom: 25px;
+}
 
-        button {
-            background: #0ea5e9;
-            color: white;
-            border: none;
-            padding: 13px 25px;
-            border-radius: 10px;
-            font-size: 17px;
-            cursor: pointer;
-            margin: 8px;
-        }
+button {
+    background: #00bfe8;
+    color: #071525;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        button:hover {
-            background: #0284c7;
-        }
+button:hover {
+    background: #54e5ff;
+}
 
-        #program {
-            display: none;
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 15px;
-            max-width: 550px;
-            margin: 30px auto;
-        }
+#lessons {
+    display: none;
+    padding: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
 
-        textarea {
-            width: 100%;
-            height: 180px;
-            padding: 15px;
-            font-size: 18px;
-            border-radius: 10px;
-            border: none;
-            outline: none;
-            resize: vertical;
-        }
+.lesson {
+    background: #122b45;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
 
-        #result {
-            background: #080e19;
-            padding: 15px;
-            border-radius: 10px;
-            min-height: 40px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
+.lesson img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
 
-        footer {
-            margin-top: 100px;
-            padding: 20px;
-            color: #94a3b8;
-        }
-    </style>
+.lesson h3 {
+    color: #00d9ff;
+    margin-bottom: 10px;
+}
 
+.lesson p {
+    color: #d4e0eb;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #91a9bd;
+    background: #10243b;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    .lesson {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lesson img {
+        width: 100%;
+        height: 190px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        Ahmed Website 💻
-    </header>
+<header>
+    <h1>منصة أحمد التعليمية 💻</h1>
+    <p>تعلم البرمجة والأمن السيبراني من البداية</p>
+</header>
 
-    <div class="content">
+<section class="hero">
+    <h2>أهلاً بيك في عالم التكنولوجيا 🚀</h2>
+    <p>ابدأ رحلتك في تعلم البرمجة والأمن السيبراني.</p>
 
-        <h1>أهلاً بيك في موقعي 🚀</h1>
+    <button onclick="showLessons()">
+        اضغط هنا لبدء التعلم
+    </button>
+</section>
 
-        <p>ده أول برنامج ويب بعمله بنفسي.</p>
+<section id="lessons">
 
-        <button onclick="openProgram()">
-            افتح البرنامج
-        </button>
+    <div class="lesson">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
+        alt="تعلم البرمجة">
 
-        <div id="program">
-
-            <h2>برنامج الكتابة ✍️</h2>
-
-            <textarea
-                id="myText"
-                placeholder="اكتب أي كلام هنا...">
-            </textarea>
-
-            <br>
-
-            <button onclick="showText()">
-                اعرض الكلام
-            </button>
-
-            <button onclick="clearText()">
-                امسح الكلام
-            </button>
-
-            <h3>النص اللي كتبته:</h3>
-
-            <p id="result"></p>
-
+        <div>
+            <h3>💻 أولاً: تعلم البرمجة</h3>
+            <p>
+                البرمجة هي عملية كتابة التعليمات والأوامر
+                التي يفهمها الكمبيوتر لتنفيذ مهام محددة.
+                وتساعدنا على إنشاء المواقع والتطبيقات والبرامج.
+            </p>
+            <p>
+                من أشهر لغات البرمجة:
+                Python و Java و JavaScript و C++.
+            </p>
         </div>
-
     </div>
 
-    <footer>
-        Created by Ahmed © 2026
-    </footer>
+    <div class="lesson">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800"
+        alt="الأمن السيبراني">
 
-    <script>
+        <div>
+            <h3>🛡️ ثانياً: الأمن السيبراني</h3>
+            <p>
+                الأمن السيبراني هو مجال يهتم بحماية
+                الأجهزة والشبكات والأنظمة والبيانات
+                من الاختراق والتهديدات الإلكترونية.
+            </p>
+            <p>
+                هدفه الحفاظ على سرية المعلومات
+                وسلامتها وإمكانية الوصول إليها.
+            </p>
+        </div>
+    </div>
 
-        function openProgram() {
+    <div class="lesson">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+        alt="التعلم والتكنولوجيا">
 
-            document.getElementById("program").style.display = "block";
+        <div>
+            <h3>📚 ثالثاً: أهمية البرمجة</h3>
+            <p>
+                تساعد البرمجة على تنمية التفكير المنطقي
+                وحل المشكلات، كما تفتح مجالات كثيرة
+                في التكنولوجيا والعمل المستقبلي.
+            </p>
+        </div>
+    </div>
 
-        }
+    <div class="lesson">
+        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800"
+        alt="التعلم الرقمي">
 
-        function showText() {
+        <div>
+            <h3>🔐 رابعاً: نصائح للأمان الرقمي</h3>
+            <p>
+                استخدم كلمات مرور قوية، ولا تشارك
+                بياناتك الشخصية، وفعّل المصادقة
+                الثنائية، ولا تفتح روابط مجهولة.
+            </p>
+        </div>
+    </div>
 
-            let message = document.getElementById("myText").value;
+</section>
 
-            document.getElementById("result").innerText = message;
+<footer>
+    <p>جميع الحقوق محفوظة © 2026 - Ahmed Website</p>
+</footer>
 
-        }
+<script>
+function showLessons() {
+    document.getElementById("lessons").style.display = "block";
 
-        function clearText() {
-
-            document.getElementById("myText").value = "";
-
-            document.getElementById("result").innerText = "";
-
-        }
-
-    </script>
+    document.getElementById("lessons").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
 
 </body>
-
 </html>
-ٍٍٍٍٍٍ
