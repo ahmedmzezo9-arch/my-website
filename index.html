@@ -4,219 +4,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة أحمد التعليمية</title>
-
+<title>CYBER | أكاديمية الأمن السيبراني</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: #081525;
-    color: white;
-    line-height: 1.8;
-}
-
-header {
-    background: #10243b;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 2px solid #00d9ff;
-}
-
-header h1 {
-    color: #00d9ff;
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 20px;
-}
-
-.hero h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    color: #c5d2df;
-    margin-bottom: 25px;
-}
-
-button {
-    background: #00bfe8;
-    color: #071525;
-    border: none;
-    padding: 13px 25px;
-    border-radius: 9px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #54e5ff;
-}
-
-#lessons {
-    display: none;
-    padding: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.lesson {
-    background: #122b45;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 25px;
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.lesson img {
-    width: 220px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 12px;
-}
-
-.lesson h3 {
-    color: #00d9ff;
-    margin-bottom: 10px;
-}
-
-.lesson p {
-    color: #d4e0eb;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #91a9bd;
-    background: #10243b;
-    margin-top: 40px;
-}
-
-@media(max-width: 650px) {
-    .lesson {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .lesson img {
-        width: 100%;
-        height: 190px;
-    }
-
-    .hero h2 {
-        font-size: 23px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf4ff;font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 8%;background:#0b1c30;border-bottom:1px solid #153b55}
+.logo{font-size:32px;font-weight:bold;color:#20d9ff;letter-spacing:3px}
+nav{margin-top:15px}
+nav a{color:#c5d8e9;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#09213b,#07111f)}
+.hero h1{font-size:48px;margin:0;color:#20d9ff}
+.hero p{font-size:18px;color:#b7cadd;line-height:2}
+button{background:#08b9e8;color:#03101b;border:0;padding:12px 20px;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#65e5ff}
+section{padding:35px 8%}
+h2{color:#20d9ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#10243a;padding:22px;border:1px solid #1b4963;border-radius:15px}
+.card h3{color:#55dfff}
+.card p{color:#c1d2e2;line-height:1.8}
+.lesson{background:#10243a;padding:25px;border-radius:15px;margin-top:20px;line-height:2}
+.lesson pre{background:#06101c;padding:15px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;color:#7fffd4}
+.option{display:block;background:#18334d;padding:12px;margin:10px 0;border-radius:8px;cursor:pointer}
+#result{font-weight:bold;margin-top:15px}
+footer{text-align:center;padding:25px;color:#7896ac}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>منصة أحمد التعليمية 💻</h1>
-    <p>تعلم البرمجة والأمن السيبراني من البداية</p>
+ <div class="logo">CYBER</div>
+ <nav>
+  <a href="#courses">الكورسات</a>
+  <a href="#about">عن الأكاديمية</a>
+  <a href="#practice">التدريب العملي</a>
+ </nav>
 </header>
 
-<section class="hero">
-    <h2>أهلاً بيك في عالم التكنولوجيا 🚀</h2>
-    <p>ابدأ رحلتك في تعلم البرمجة والأمن السيبراني.</p>
+<div class="hero">
+ <h1>CYBER ACADEMY</h1>
+ <p>ابدأ رحلتك في عالم البرمجة والأمن السيبراني من الصفر<br>
+ تعلم • طبّق • اختبر نفسك • طوّر مهاراتك</p>
+ <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+ ابدأ التعلم الآن
+ </button>
+</div>
 
-    <button onclick="showLessons()">
-        اضغط هنا لبدء التعلم
-    </button>
+<section id="about">
+ <h2>أهلاً بك في CYBER</h2>
+ <p style="line-height:2;color:#c1d2e2">
+ أكاديمية تعليمية تساعدك على فهم الكمبيوتر والشبكات والبرمجة
+ ومبادئ حماية الأنظمة والمعلومات. كل التدريب هنا للتعلم والدفاع
+ وفي بيئات تملكها أو لديك إذن باستخدامها.
+ </p>
 </section>
 
-<section id="lessons">
+<section id="courses">
+ <h2>المسارات التعليمية</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>🌐 أساسيات الشبكات</h3>
+   <p>تعلم الإنترنت و IP و DNS وكيف تتواصل الأجهزة.</p>
+   <button onclick="openCourse('network')">افتح الكورس</button>
+  </div>
+  <div class="card">
+   <h3>🐧 Linux</h3>
+   <p>تعلم نظام لينكس والأوامر الأساسية وإدارة الملفات.</p>
+   <button onclick="openCourse('linux')">افتح الكورس</button>
+  </div>
+  <div class="card">
+   <h3>🐍 Python</h3>
+   <p>ابدأ البرمجة من الصفر وتعلم المتغيرات والشروط.</p>
+   <button onclick="openCourse('python')">افتح الكورس</button>
+  </div>
+  <div class="card">
+   <h3>🛡️ Cyber Security</h3>
+   <p>تعرف على التهديدات الرقمية وطرق حماية الأجهزة والحسابات.</p>
+   <button onclick="openCourse('cyber')">افتح الكورس</button>
+  </div>
+ </div>
+</section>
 
-    <div class="lesson">
-        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
-        alt="تعلم البرمجة">
+<section id="lessonArea" class="hidden">
+ <h2 id="courseTitle"></h2>
+ <div id="lessonContent" class="lesson"></div>
+ <button onclick="markDone()">تم الانتهاء من الدرس ✓</button>
+ <p id="doneMessage"></p>
+ <div class="lesson">
+  <h3>🎥 فيديوهات تعليمية</h3>
+  <p>يمكنك إضافة رابط فيديو تعليمي موثوق لكل درس هنا.</p>
+  <a href="https://www.netacad.com/" target="_blank" style="color:#20d9ff">
+   Cisco Networking Academy
+  </a>
+ </div>
+</section>
 
-        <div>
-            <h3>💻 أولاً: تعلم البرمجة</h3>
-            <p>
-                البرمجة هي عملية كتابة التعليمات والأوامر
-                التي يفهمها الكمبيوتر لتنفيذ مهام محددة.
-                وتساعدنا على إنشاء المواقع والتطبيقات والبرامج.
-            </p>
-            <p>
-                من أشهر لغات البرمجة:
-                Python و Java و JavaScript و C++.
-            </p>
-        </div>
-    </div>
+<section id="practice">
+ <h2>🧪 اختبر معلوماتك</h2>
+ <div class="lesson">
+  <h3 id="question"></h3>
+  <div id="answers"></div>
+  <p id="result"></p>
+  <button onclick="nextQuestion()">السؤال التالي</button>
+ </div>
+</section>
 
-    <div class="lesson">
-        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800"
-        alt="الأمن السيبراني">
-
-        <div>
-            <h3>🛡️ ثانياً: الأمن السيبراني</h3>
-            <p>
-                الأمن السيبراني هو مجال يهتم بحماية
-                الأجهزة والشبكات والأنظمة والبيانات
-                من الاختراق والتهديدات الإلكترونية.
-            </p>
-            <p>
-                هدفه الحفاظ على سرية المعلومات
-                وسلامتها وإمكانية الوصول إليها.
-            </p>
-        </div>
-    </div>
-
-    <div class="lesson">
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
-        alt="التعلم والتكنولوجيا">
-
-        <div>
-            <h3>📚 ثالثاً: أهمية البرمجة</h3>
-            <p>
-                تساعد البرمجة على تنمية التفكير المنطقي
-                وحل المشكلات، كما تفتح مجالات كثيرة
-                في التكنولوجيا والعمل المستقبلي.
-            </p>
-        </div>
-    </div>
-
-    <div class="lesson">
-        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800"
-        alt="التعلم الرقمي">
-
-        <div>
-            <h3>🔐 رابعاً: نصائح للأمان الرقمي</h3>
-            <p>
-                استخدم كلمات مرور قوية، ولا تشارك
-                بياناتك الشخصية، وفعّل المصادقة
-                الثنائية، ولا تفتح روابط مجهولة.
-            </p>
-        </div>
-    </div>
-
+<section>
+ <h2>📊 تقدمك في الأكاديمية</h2>
+ <div class="lesson">
+  <p>الدروس التي أنهيتها: <strong id="progress">0</strong></p>
+  <p>استمر في التعلم خطوة بخطوة!</p>
+ </div>
 </section>
 
 <footer>
-    <p>جميع الحقوق محفوظة © 2026 - Ahmed Website</p>
+ CYBER ACADEMY © 2026 — تعلم الأمن السيبراني بطريقة صحيحة
 </footer>
 
 <script>
-function showLessons() {
-    document.getElementById("lessons").style.display = "block";
+const courses = {
+ network:{
+  title:"أساسيات الشبكات",
+  lessons:[
+   `<h3>الدرس الأول: ما هي الشبكة؟</h3>
+   <p>الشبكة هي مجموعة أجهزة متصلة ببعضها لتبادل البيانات والموارد.</p>
+   <h4>مثال:</h4>
+   <p>عندما يتصل هاتفك والكمبيوتر بنفس شبكة Wi-Fi، فهما متصلان بشبكة محلية.</p>
+   <h4>مصطلحات مهمة</h4>
+   <p><b>IP:</b> عنوان يميز الجهاز على الشبكة.</p>
+   <p><b>Router:</b> جهاز يوجه حركة البيانات بين الشبكات.</p>
+   <p><b>DNS:</b> يساعد في تحويل أسماء المواقع إلى عناوين IP.</p>`,
+   `<h3>الدرس الثاني: كيف يعمل الإنترنت؟</h3>
+   <p>الإنترنت شبكة ضخمة من الشبكات. عندما تفتح موقعاً، يرسل جهازك طلباً إلى خادم الموقع ثم يستقبل البيانات.</p>
+   <h4>مثال محلول</h4>
+   <p>تكتب اسم موقع في المتصفح. يساعد DNS في العثور على عنوان الخادم، ثم يتواصل المتصفح معه لعرض الصفحة.</p>`
+  ]
+ },
+ linux:{
+  title:"تعلم Linux",
+  lessons:[
+   `<h3>الدرس الأول: ما هو Linux؟</h3>
+   <p>Linux نظام تشغيل مفتوح المصدر، ويستخدم في الخوادم وأجهزة الكمبيوتر ومجالات التقنية.</p>
+   <h4>أوامر أساسية</h4>
+   <pre>pwd
+ls
+whoami
+date</pre>
+   <p><b>pwd:</b> يعرض مكانك الحالي.</p>
+   <p><b>ls:</b> يعرض الملفات والمجلدات.</p>
+   <p><b>whoami:</b> يعرض اسم المستخدم الحالي.</p>`,
+   `<h3>الدرس الثاني: التعامل مع الملفات</h3>
+   <pre>mkdir cyber
+cd cyber
+touch lesson.txt
+ls</pre>
+   <p>أنشأنا مجلداً باسم cyber، ودخلنا إليه، ثم أنشأنا ملفاً وعرضنا محتويات المجلد.</p>`
+  ]
+ },
+ python:{
+  title:"تعلم Python",
+  lessons:[
+   `<h3>الدرس الأول: أول برنامج</h3>
+   <p>Python لغة برمجة سهلة ومناسبة للمبتدئين.</p>
+   <pre>print("Hello CYBER")
+print(10 + 20)</pre>
+   <p>الأمر print يعرض النتيجة على الشاشة.</p>
+   <h4>مثال محلول</h4>
+   <pre>name = "Ahmed"
+age = 17
+print(name)
+print(age)</pre>
+   <p>المتغير name يخزن نصاً، والمتغير age يخزن رقماً.</p>`,
+   `<h3>الدرس الثاني: الشروط</h3>
+   <pre>age = 18
 
-    document.getElementById("lessons").scrollIntoView({
-        behavior: "smooth"
-    });
+if age >= 18:
+    print("Welcome")
+else:
+    print("Keep learning")</pre>
+   <p>if تختبر شرطاً، وelse تنفذ عندما لا يتحقق الشرط.</p>`
+  ]
+ },
+ cyber:{
+  title:"مبادئ الأمن السيبراني",
+  lessons:[
+   `<h3>الدرس الأول: ما هو الأمن السيبراني؟</h3>
+   <p>هو حماية الأجهزة والشبكات والبيانات من الوصول غير المصرح به أو التلف أو السرقة.</p>
+   <h4>أهداف الحماية</h4>
+   <p><b>السرية:</b> لا يصل للمعلومات إلا المصرح لهم.</p>
+   <p><b>السلامة:</b> الحفاظ على البيانات من التغيير غير المصرح به.</p>
+   <p><b>التوافر:</b> بقاء الأنظمة متاحة عند الحاجة.</p>`,
+   `<h3>الدرس الثاني: كلمات المرور الآمنة</h3>
+   <p>استخدم كلمة مرور طويلة وفريدة لكل حساب، وفعل المصادقة متعددة العوامل.</p>
+   <h4>مثال</h4>
+   <p>لا تستخدم كلمة مرور واحدة للبريد والألعاب والحسابات الأخرى.</p>
+   <p>لا تشارك رموز التحقق مع أي شخص.</p>`,
+   `<h3>الدرس الثالث: التصيد الإلكتروني</h3>
+   <p>التصيد محاولة لخداع المستخدم حتى يكشف معلوماته أو يضغط على رابط غير موثوق.</p>
+   <h4>كيف تحمي نفسك؟</h4>
+   <p>تحقق من عنوان الموقع، ولا تفتح مرفقات مجهولة، ولا تدخل بياناتك من رابط مشبوه.</p>`
+  ]
+ }
+};
+
+let currentCourse = "";
+let lessonIndex = 0;
+
+function openCourse(id){
+ currentCourse = id;
+ lessonIndex = 0;
+ showLesson();
+ document.getElementById("lessonArea").classList.remove("hidden");
+ document.getElementById("lessonArea").scrollIntoView({behavior:"smooth"});
 }
-</script>
 
+function showLesson(){
+ const course = courses[currentCourse];
+ document.getElementById("courseTitle").textContent =
+ course.title + " — الدرس " + (lessonIndex+1);
+ document.getElementById("lessonContent").innerHTML =
+ course.lessons[lessonIndex];
+ document.getElementById("doneMessage").textContent = "";
+}
+
+function markDone(){
+ const key = currentCourse + "-" + lessonIndex;
+ let done = JSON.parse(localStorage.getItem("cyberDone") || "[]");
+ if(!done.includes(key)){
+  done.push(key);
+  localStorage.setItem("cyberDone",JSON.stringify(done));
+ }
+ document.getElementById("doneMessage").textContent =
+ "أحسنت! تم تسجيل إكمال الدرس ✓";
+ updateProgress();
+ if(lessonIndex < courses[currentCourse].lessons.length-1){
+  lessonIndex++;
+  setTimeout(showLesson,700);
+ }
+}
+
+function updateProgress(){
+ let done = JSON.parse(localStorage.getItem("cyberDone") || "[]");
+ document.getElementById("progress").textContent = done.length;
+}
+
+const questions = [
+ {q:"ما وظيفة الأمر ls في Linux؟",a:["حذف الملفات","عرض الملفات","إيقاف الجهاز"],correct:1},
+ {q:"ما وظيفة print في Python؟",a:["عرض البيانات","حذف الملفات","الاتصال بالإنترنت"],correct:0},
+ {q:"ما الهدف من الأمن السيبراني؟",a:["اختراق الحسابات","حماية الأنظمة والبيانات","تعطيل الشبكات"],correct:1},
+ {q:"ما وظيفة DNS؟",a:["تحويل أسماء المواقع إلى عناوين IP","زيادة مساحة الجهاز","حذف الفيروسات"],correct:0}
+];
+
+let qIndex = 0;
+function showQuestion(){
+ let q = questions[qIndex];
+ document.getElementById("question").textContent =
+ "السؤال " + (qIndex+1) + ": " + q.q;
+ document.getElementById("result").textContent = "";
+ document.getElementById("answers").innerHTML = "";
+ q.a.forEach((answer,i)=>{
+  let btn = document.createElement("button");
+  btn.textContent = answer;
+  btn.className = "option";
+  btn.style.width = "100%";
+  btn.onclick = ()=>{
+   document.getElementById("result").textContent =
+    i === q.correct ? "إجابة صحيحة! ممتاز 🎉" : "إجابة غير صحيحة، حاول مرة أخرى.";
+  };
+  document.getElementById("answers").appendChild(btn);
+ });
+}
+function nextQuestion(){
+ qIndex = (qIndex+1)%questions.length;
+ showQuestion();
+}
+updateProgress();
+showQuestion();
+</script>
 </body>
 </html>
